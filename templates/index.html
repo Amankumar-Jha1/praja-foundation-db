@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+
+PRAJA FOUNDATION Contact Database
+
+</title>
+
+<link rel="stylesheet"
+
+href="{{ url_for('static',filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<div class="navbar">
+
+<h1>
+
+PRAJA FOUNDATION
+
+</h1>
+
+<p>
+
+Political Contact Management System
+
+</p>
+
+</div>
+
+
+{% if message %}
+
+<div class="message-box">
+
+{{message}}
+
+</div>
+
+{% endif %}
+
+
+
+<div class="stats">
+
+<div class="stat-card">
+
+<h2>
+
+{{total}}
+
+</h2>
+
+<p>
+
+Total Records
+
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+
+{{result_count}}
+
+</h2>
+
+<p>
+
+Search Results
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h2>
+
+Advanced Search
+
+</h2>
+
+<form
+
+action="/"
+
+method="GET"
+
+class="form-grid"
+
+>
+
+<input
+
+name="search"
+
+placeholder="Search"
+
+>
+
+<input
+
+name="state"
+
+placeholder="State"
+
+>
+
+<input
+
+name="party"
+
+placeholder="Political Party"
+
+>
+
+<button>
+
+Apply Filter
+
+</button>
+
+<a
+
+href="/"
+
+class="show-btn"
+
+>
+
+Show All
+
+</a>
+
+</form>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+
+Import Praja Excel
+
+</h2>
+
+<form
+
+action="/import"
+
+method="POST"
+
+enctype="multipart/form-data"
+
+>
+
+<input
+
+type="file"
+
+name="excel_file"
+
+required
+
+>
+
+<button>
+
+Upload Excel
+
+</button>
+
+</form>
+
+</div>
+
+
+
+<div class="card">
+
+<a href="/export">
+
+<button>
+
+Export Database Excel
+
+</button>
+
+</a>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+
+Add New Record
+
+</h2>
+
+<form
+
+action="/add"
+
+method="POST"
+
+class="form-grid"
+
+>
+
+<input name="state" placeholder="State">
+
+<input name="city" placeholder="City">
+
+<input name="name" placeholder="Name">
+
+<input name="gender" placeholder="Gender">
+
+<input name="designation" placeholder="Designation">
+
+<input name="ward_name" placeholder="Ward Name">
+
+<input name="ward_number" placeholder="Ward Number">
+
+<input name="special_position"
+
+placeholder="Special Position">
+
+<input name="political_party"
+
+placeholder="Political Party">
+
+<input name="mode"
+
+placeholder="Mode">
+
+<input name="phone"
+
+placeholder="Contact Number">
+
+<input name="email"
+
+placeholder="Email">
+
+<input name="praja_member"
+
+placeholder="Praja Member">
+
+<input name="fellows"
+
+placeholder="Fellows">
+
+<input name="meeting_day"
+
+placeholder="Day">
+
+<input name="meeting_month"
+
+placeholder="Month">
+
+<input name="meeting_year"
+
+placeholder="Year">
+
+<input name="minutes"
+
+placeholder="Minutes">
+
+<button>
+
+Save Record
+
+</button>
+
+</form>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+
+Database Records
+
+</h2>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>City</th>
+
+<th>Designation</th>
+
+<th>Party</th>
+
+<th>Phone</th>
+
+<th>Action</th>
+
+</tr>
+
+
+{% if contacts %}
+
+{% for contact in contacts %}
+
+<tr>
+
+<td>{{contact[0]}}</td>
+
+<td>{{contact[3]}}</td>
+
+<td>{{contact[2]}}</td>
+
+<td>{{contact[5]}}</td>
+
+<td>{{contact[9]}}</td>
+
+<td>{{contact[11]}}</td>
+
+<td>
+
+<a
+
+href="/view/{{contact[0]}}"
+
+>
+
+View
+
+</a>
+
+|
+
+<a
+
+href="/edit/{{contact[0]}}"
+
+class="edit-btn"
+
+>
+
+Edit
+
+</a>
+
+|
+
+<a
+
+href="/delete/{{contact[0]}}"
+
+class="delete-btn"
+
+onclick="return confirm('Delete record?')"
+
+>
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+{% else %}
+
+<tr>
+
+<td colspan="7">
+
+No Records Found
+
+</td>
+
+</tr>
+
+{% endif %}
+
+</table>
+
+</div>
+
+
+<div class="pagination">
+
+{% if page>1 %}
+
+<a href="/?page={{page-1}}">
+
+Previous
+
+</a>
+
+{% endif %}
+
+
+Page {{page}}
+
+of
+
+{{total_pages}}
+
+
+{% if page<total_pages %}
+
+<a href="/?page={{page+1}}">
+
+Next
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
